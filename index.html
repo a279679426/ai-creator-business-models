@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 博主商业类型、案例、五问模型、优劣势与账号战略分析">
+  <title>AI 博主商业类型全景分析｜账号方向与商业闭环</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #657086;
+      --paper: #f5f6f2;
+      --card: #ffffff;
+      --line: #dfe3dc;
+      --purple: #6547d9;
+      --purple-soft: #eeeaff;
+      --lime: #c9f65a;
+      --cyan: #5dd7d0;
+      --orange: #ff9d5c;
+      --red: #e35d6a;
+      --green: #18845b;
+      --shadow: 0 18px 44px rgba(28, 38, 58, .09);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 86% 4%, rgba(101,71,217,.13), transparent 27rem),
+        radial-gradient(circle at 9% 28%, rgba(93,215,208,.11), transparent 23rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.62;
+    }
+
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 64px;
+      padding: 10px max(20px, calc((100vw - 1180px) / 2));
+      border-bottom: 1px solid rgba(223,227,220,.86);
+      background: rgba(245,246,242,.88);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand { font-weight: 900; letter-spacing: -.03em; }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 700; }
+    .nav-links a:hover { color: var(--purple); }
+
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 26px;
+      padding: 82px 0 56px;
+      align-items: stretch;
+    }
+
+    .eyebrow, .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: .03em;
+    }
+
+    .eyebrow { padding: 9px 12px; color: #4b34ad; background: var(--purple-soft); }
+    h1 { margin: 22px 0 18px; max-width: 850px; font-size: clamp(42px, 6vw, 76px); line-height: 1.04; letter-spacing: -.065em; }
+    h1 em { color: var(--purple); font-style: normal; }
+    .lead { max-width: 770px; margin: 0; color: #4d586e; font-size: clamp(17px, 2vw, 21px); }
+
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      padding: 28px;
+      border: 1px solid rgba(23,32,51,.09);
+      border-radius: 28px;
+      background: #192237;
+      color: white;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-card::after {
+      content: "";
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      position: absolute;
+      right: -74px;
+      bottom: -88px;
+      background: linear-gradient(135deg, var(--lime), var(--cyan));
+      opacity: .94;
+    }
+    .hero-card small { color: #b8c2d6; font-weight: 800; }
+    .hero-card strong { display: block; margin-top: 14px; font-size: 30px; line-height: 1.18; letter-spacing: -.04em; max-width: 340px; }
+    .hero-card p { position: relative; z-index: 1; max-width: 280px; margin: 24px 0 0; color: #d6dcec; }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 84px;
+    }
+    .metric { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.76); }
+    .metric b { display: block; font-size: 27px; letter-spacing: -.04em; }
+    .metric span { color: var(--muted); font-size: 13px; }
+
+    section { scroll-margin-top: 84px; margin-bottom: 92px; }
+    .section-head { display: flex; justify-content: space-between; gap: 28px; align-items: end; margin-bottom: 28px; }
+    .kicker { margin: 0 0 7px; color: var(--purple); font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.1; letter-spacing: -.045em; }
+    .section-note { max-width: 460px; margin: 0; color: var(--muted); }
+
+    .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .principle { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: 0 12px 28px rgba(28,38,58,.04); }
+    .principle .num { color: var(--purple); font-weight: 950; font-size: 13px; }
+    .principle h3 { margin: 12px 0 8px; font-size: 20px; letter-spacing: -.02em; }
+    .principle p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .formula {
+      margin-top: 18px;
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      background: linear-gradient(110deg, var(--purple), #4267cf);
+      color: white;
+      font-size: clamp(18px, 2.7vw, 28px);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      cursor: pointer;
+      padding: 9px 13px;
+      color: #4f5b70;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .filter-btn:hover, .filter-btn.active { color: white; border-color: var(--purple); background: var(--purple); }
+    .search {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: white;
+    }
+    .search:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(101,71,217,.12); }
+
+    .type-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .type-card {
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 14px 32px rgba(28,38,58,.05);
+    }
+    .type-card.hide { display: none; }
+    .type-top { display: flex; gap: 14px; justify-content: space-between; align-items: start; }
+    .type-id { color: var(--purple); font-size: 12px; font-weight: 950; }
+    .type-card h3 { margin: 5px 0 4px; font-size: 22px; letter-spacing: -.025em; }
+    .type-desc { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .tag { padding: 7px 9px; white-space: nowrap; color: #3f2d9d; background: var(--purple-soft); }
+    .five { display: grid; gap: 9px; margin: 0; }
+    .five div { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding-top: 9px; border-top: 1px dashed #e4e7e1; }
+    .five dt { color: #27334b; font-size: 12px; font-weight: 900; }
+    .five dd { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .score-wrap { margin-top: auto; padding-top: 18px; }
+    .score-row { display: grid; grid-template-columns: 72px 1fr 26px; gap: 8px; align-items: center; margin-top: 7px; font-size: 11px; color: var(--muted); }
+    .bar { height: 7px; border-radius: 99px; overflow: hidden; background: #edf0eb; }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--purple), var(--cyan)); }
+    .score-row.delivery .bar i { background: linear-gradient(90deg, var(--orange), var(--red)); }
+
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .pc { padding: 12px; border-radius: 12px; font-size: 12px; }
+    .pc b { display: block; margin-bottom: 3px; }
+    .pc.good { color: #126645; background: #e9f7ef; }
+    .pc.bad { color: #8a3c36; background: #fff0eb; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; color: var(--muted); font-size: 12px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    .confirmed { background: var(--green); }
+    .likely { background: var(--orange); }
+    .inferred { background: #98a1b3; }
+
+    .table-shell { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: var(--shadow); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; min-width: 1050px; border-collapse: collapse; }
+    th, td { padding: 16px 15px; text-align: left; vertical-align: top; border-bottom: 1px solid #e7e9e4; font-size: 13px; }
+    th { position: sticky; top: 0; color: #43506a; background: #f6f7f3; font-size: 12px; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafafe; }
+    .account { min-width: 142px; }
+    .account a { font-weight: 900; text-decoration: none; border-bottom: 1px dashed #9b8ae8; }
+    .account a:hover { color: var(--purple); }
+    .platform { display: inline-flex; margin-top: 5px; padding: 3px 7px; border-radius: 6px; color: #687289; background: #eef0ec; font-size: 10px; font-weight: 900; }
+    .confidence { display: inline-flex; gap: 5px; align-items: center; margin-top: 6px; color: var(--muted); font-size: 10px; }
+    .case-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 17px; }
+    .case-card-grid { display: none; }
+
+    .matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .matrix-card { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: white; }
+    .matrix-card h3 { margin: 0 0 5px; font-size: 22px; }
+    .matrix-card > p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .matrix-list { display: grid; gap: 10px; }
+    .matrix-item { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; border-radius: 12px; background: #f5f6f2; font-size: 13px; }
+    .matrix-item b { color: var(--purple); }
+
+    .recommend {
+      position: relative;
+      padding: clamp(28px, 5vw, 56px);
+      border-radius: 30px;
+      color: white;
+      background: #192237;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .recommend::before {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      left: -165px;
+      bottom: -180px;
+      border-radius: 50%;
+      background: var(--purple);
+      opacity: .8;
+    }
+    .recommend > * { position: relative; z-index: 1; }
+    .recommend h2 { max-width: 880px; }
+    .positioning { margin: 28px 0; padding: 24px; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: rgba(255,255,255,.07); }
+    .positioning small { color: #bac5da; }
+    .positioning strong { display: block; margin-top: 8px; font-size: clamp(20px, 3vw, 32px); color: var(--lime); }
+    .recommend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .recommend-card { padding: 18px; border-radius: 16px; color: #263048; background: white; }
+    .recommend-card b { display: block; margin-bottom: 5px; font-size: 17px; }
+    .recommend-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .funnel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 25px; }
+    .step { min-height: 116px; padding: 16px; border-radius: 15px; color: #29344b; background: var(--lime); }
+    .step:nth-child(even) { background: var(--cyan); }
+    .step small { display: block; font-weight: 900; opacity: .65; }
+    .step b { display: block; margin-top: 7px; line-height: 1.3; }
+
+    .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .phase { padding: 25px; border: 1px solid var(--line); border-radius: 20px; background: white; }
+    .phase .week { color: var(--purple); font-size: 12px; font-weight: 950; }
+    .phase h3 { margin: 8px 0 12px; }
+    .phase ul { margin: 0; padding-left: 19px; color: var(--muted); font-size: 13px; }
+    .phase li + li { margin-top: 7px; }
+
+    .warnings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .warning { padding: 20px; border-left: 4px solid var(--orange); border-radius: 10px 16px 16px 10px; background: white; }
+    .warning b { display: block; margin-bottom: 5px; }
+    .warning p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    footer { padding: 34px 0 54px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 25px; }
+    .print-btn { cursor: pointer; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: white; font-weight: 800; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 52px; }
+      .hero-card { min-height: 280px; }
+      .summary-strip { grid-template-columns: repeat(2, 1fr); }
+      .type-grid, .matrix, .principle-grid { grid-template-columns: 1fr; }
+      .recommend-grid, .roadmap { grid-template-columns: 1fr; }
+      .funnel { grid-template-columns: 1fr; }
+      .step { min-height: 0; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 24px, 1180px); }
+      .nav { padding-inline: 12px; }
+      .nav-links a:not(:last-child) { display: none; }
+      h1 { font-size: 43px; }
+      .summary-strip { grid-template-columns: 1fr 1fr; }
+      .metric { padding: 16px; }
+      .type-grid { display: block; }
+      .type-card + .type-card { margin-top: 14px; }
+      .five div { grid-template-columns: 76px 1fr; }
+      .warnings { grid-template-columns: 1fr; }
+      .table-shell { display: none; }
+      .case-card-grid { display: grid; gap: 12px; }
+      .case-mobile { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+      .case-mobile.hide { display: none; }
+      .case-mobile h3 { margin: 0; }
+      .case-mobile h3 a { text-decoration: none; }
+      .case-mobile p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+      .footer-grid { flex-direction: column; }
+    }
+
+    @media print {
+      body { background: white; }
+      .nav, .controls, .case-controls, .print-btn { display: none !important; }
+      .hero { padding-top: 20px; }
+      .hero-card, .recommend { box-shadow: none; }
+      .type-card, .principle, .phase, .matrix-card { break-inside: avoid; box-shadow: none; }
+      section { margin-bottom: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="页面导航">
+    <div class="brand">AI Creator <span>Atlas</span></div>
+    <div class="nav-links">
+      <a href="#taxonomy">类型全景</a>
+      <a href="#cases">案例库</a>
+      <a href="#decision">决策对比</a>
+      <a href="#strategy">你的方案</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">2026 · 抖音 / 小红书样本观察</span>
+        <h1>AI 博主不止一种，关键是<em>最后卖什么</em></h1>
+        <p class="lead">一份从内容、用户、购买路径到交付模型的商业全景图。目标不是找到“最火的赛道”，而是找到你有能力长期交付、又能把流量变成收入的账号模型。</p>
+      </div>
+      <aside class="hero-card">
+        <div>
+          <small>本报告的第一结论</small>
+          <strong>选题可以宽，人群与商业终点不能同时散。</strong>
+        </div>
+        <p>“内容杂但做得好”的账号，往往统一的是关注理由、付费对象或个人品牌，而不是每条视频的话题。</p>
+      </aside>
+    </header>
+
+    <div class="summary-strip" aria-label="报告摘要">
+      <div class="metric"><b>14 类</b><span>覆盖主流 AI 内容与商业模式</span></div>
+      <div class="metric"><b>16 个</b><span>抖音、小红书观察案例</span></div>
+      <div class="metric"><b>5 问</b><span>统一拆解每类账号闭环</span></div>
+      <div class="metric"><b>1 条</b><span>更适合你的主战略路线</span></div>
+    </div>
+
+    <section id="framework">
+      <div class="section-head">
+        <div><p class="kicker">Framework</p><h2>先别问垂不垂直，先问三个统一</h2></div>
+        <p class="section-note">平台不会因为你讲了两个话题就处罚你；真正的问题是，用户看完后是否知道为什么关注、你能帮谁、下一步应该做什么。</p>
+      </div>
+      <div class="principle-grid">
+        <article class="principle"><span class="num">01</span><h3>关注理由统一</h3><p>用户每次来都能获得同一种价值：省时间、学会做产品、看懂趋势，或者追更一个真实创业者。</p></article>
+        <article class="principle"><span class="num">02</span><h3>付费人群统一</h3><p>普通职场人、独立开发者和企业老板可以同时看 AI，但预算、痛点、决策周期完全不同。</p></article>
+        <article class="principle"><span class="num">03</span><h3>商业终点统一</h3><p>课程、软件、企业项目、广告是四种不同生意。它们需要完全不同的内容证据和成交路径。</p></article>
+      </div>
+      <div class="formula">内容垂直度 ≠ 话题相似度　｜　真正的垂直 = 同一类人 + 同一种结果 + 同一个下一步</div>
+    </section>
+
+    <section id="taxonomy">
+      <div class="section-head">
+        <div><p class="kicker">Taxonomy</p><h2>AI 博主 14 类商业全景</h2></div>
+        <p class="section-note">评分均为相对判断：5 分代表更高。交付重量越高，意味着越依赖人工、沟通和定制，不代表业务更差。</p>
+      </div>
+      <div class="controls" aria-label="类型筛选">
+        <button class="filter-btn active" data-filter="all">全部 14 类</button>
+        <button class="filter-btn" data-filter="product">卖产品</button>
+        <button class="filter-btn" data-filter="knowledge">卖知识</button>
+        <button class="filter-btn" data-filter="b2b">企业服务</button>
+        <button class="filter-btn" data-filter="media">广告 / IP</button>
+        <input class="search" id="typeSearch" type="search" placeholder="搜索：Vibe Coding、求职、老板……" aria-label="搜索账号类型">
+      </div>
+      <div class="type-grid" id="typeGrid"></div>
+    </section>
+
+    <section id="cases">
+      <div class="section-head">
+        <div><p class="kicker">Benchmarks</p><h2>16 个真实账号案例库</h2></div>
+        <p class="section-note">“业务”一栏分为已确认、高概率和推断。仅凭内容无法确认实际营收，因此不把粉丝量或互动量直接等同于商业结果。</p>
+      </div>
+      <div class="legend">
+        <span><i class="dot confirmed"></i>页面有产品、报价或明确承接动作</span>
+        <span><i class="dot likely"></i>根据内容与引导动作高概率判断</span>
+        <span><i class="dot inferred"></i>仅作为商业路径推断</span>
+      </div>
+      <div class="case-controls">
+        <button class="filter-btn active" data-case="all">全部</button>
+        <button class="filter-btn" data-case="douyin">抖音</button>
+        <button class="filter-btn" data-case="xiaohongshu">小红书</button>
+        <button class="filter-btn" data-case="own-product">自有产品</button>
+        <button class="filter-btn" data-case="recent">近期切入 AI</button>
+      </div>
+      <div class="table-shell">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>账号 / 类型</th><th>① 最终业务</th><th>② 谁会付钱</th><th>③ 为什么关注</th><th>④ 购买路径</th><th>⑤ 内容带到哪里</th><th>可借鉴 / 风险</th></tr></thead>
+            <tbody id="caseTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="case-card-grid" id="caseCards"></div>
+    </section>
+
+    <section id="decision">
+      <div class="section-head">
+        <div><p class="kicker">Decision Matrix</p><h2>不是哪个更高级，而是你想做哪门生意</h2></div>
+        <p class="section-note">粉丝相同的两个账号，可能一个靠广告赚钱，一个靠 8 万元企业项目赚钱。不能只看内容形式判断商业价值。</p>
+      </div>
+      <div class="matrix">
+        <article class="matrix-card"><h3>按收入上限看</h3><p>理论客单价与商业天花板，不等于利润率。</p><div class="matrix-list"><div class="matrix-item"><span>企业 AI 落地 / 顾问</span><b>高客单 · 重交付</b></div><div class="matrix-item"><span>垂直 SaaS / 团队版</span><b>可规模化 · 慢启动</b></div><div class="matrix-item"><span>训练营 / 社群</span><b>中高客单 · 依赖信任</b></div><div class="matrix-item"><span>工具广告 / 联盟分销</span><b>流量驱动 · 波动大</b></div><div class="matrix-item"><span>模板 / 小工具</span><b>低客单 · 快验证</b></div></div></article>
+        <article class="matrix-card"><h3>按交付轻重看</h3><p>越靠近标准化产品，越容易重复销售。</p><div class="matrix-list"><div class="matrix-item"><span>内容广告</span><b>轻，但依赖持续流量</b></div><div class="matrix-item"><span>自助软件 / 插件</span><b>前重后轻</b></div><div class="matrix-item"><span>录播课 / 模板</span><b>较轻，易同质化</b></div><div class="matrix-item"><span>训练营 / 陪跑</span><b>中重，依赖人效</b></div><div class="matrix-item"><span>企业定制</span><b>最重，回款周期长</b></div></div></article>
+        <article class="matrix-card"><h3>按起号难度看</h3><p>越需要结果证明，冷启动越难，但信任也越强。</p><div class="matrix-list"><div class="matrix-item"><span>热点 / 工具测评</span><b>容易出首批流量</b></div><div class="matrix-item"><span>小白教程</span><b>需求大，竞争强</b></div><div class="matrix-item"><span>Build in Public</span><b>需要真实项目故事</b></div><div class="matrix-item"><span>垂直行业 AI</span><b>需要行业理解</b></div><div class="matrix-item"><span>企业顾问</span><b>需要案例与资历</b></div></div></article>
+        <article class="matrix-card"><h3>按你当前匹配度看</h3><p>结合 AI 开发、黑客松、产品能力与不想重交付。</p><div class="matrix-list"><div class="matrix-item"><span>自有 AI 产品主理人</span><b>★★★★★</b></div><div class="matrix-item"><span>Vibe Coding 产品实验</span><b>★★★★☆</b></div><div class="matrix-item"><span>垂直场景小工具</span><b>★★★★☆</b></div><div class="matrix-item"><span>程序员商业陪跑</span><b>★★☆☆☆</b></div><div class="matrix-item"><span>企业 AI 定制</span><b>★☆☆☆☆</b></div></div></article>
+      </div>
+    </section>
+
+    <section id="strategy">
+      <div class="recommend">
+        <p class="kicker" style="color:var(--lime)">Recommended Strategy</p>
+        <h2>你最适合的不是“教所有人学 AI”，而是做一个有公开实验能力的独立 AI 产品主理人</h2>
+        <div class="positioning"><small>建议定位文案</small><strong>独立 AI 产品开发者｜把真实需求做成能用、能卖的小产品</strong></div>
+        <div class="recommend-grid">
+          <article class="recommend-card"><b>① 最终业务</b><p>自有小工具、插件、Web 产品和团队版订阅；咨询只用于理解需求，不作为主要交付。</p></article>
+          <article class="recommend-card"><b>② 付费用户</b><p>先锁定一个问题家族中的职场人、创作者或小老板，而不是笼统的“所有程序员”。</p></article>
+          <article class="recommend-card"><b>③ 关注理由</b><p>持续看到一个真实开发者如何发现需求、做出产品、获得用户与第一笔收入。</p></article>
+          <article class="recommend-card"><b>④ 购买方式</b><p>评论或私信领取体验资格，成熟后全部导向产品页、插件商店或小程序自助付费。</p></article>
+          <article class="recommend-card"><b>⑤ 内容终点</b><p>痛点内容进入置顶演示，再进入免费体验。不是把所有人都拉去做一对一诊断。</p></article>
+          <article class="recommend-card"><b>核心边界</b><p>身份可以宽，单个产品的获客内容必须窄；展示结果与用户故事，不以代码复杂度为卖点。</p></article>
+        </div>
+        <div class="funnel" aria-label="推荐成交漏斗">
+          <div class="step"><small>STEP 1</small><b>一个具体、高频、已有替代方案的问题</b></div>
+          <div class="step"><small>STEP 2</small><b>痛点故事与“以前怎么解决”</b></div>
+          <div class="step"><small>STEP 3</small><b>产品前后对比与真实演示</b></div>
+          <div class="step"><small>STEP 4</small><b>免费试用 / 内测名单</b></div>
+          <div class="step"><small>STEP 5</small><b>自助付费与用户复购</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <div><p class="kicker">Product Ladder</p><h2>想提高客单价，不必立刻做企业定制</h2></div>
+        <p class="section-note">先提高结果价值和使用频率，再提高价格。高价的核心是替客户节省更多损失，而不是让交付变得更复杂。</p>
+      </div>
+      <div class="roadmap">
+        <article class="phase"><span class="week">低门槛验证</span><h3>¥0～99</h3><ul><li>免费体验、单次工具、模板或积分包</li><li>验证用户是否真的愿意使用</li><li>用行为数据替代“大家说想要”</li></ul></article>
+        <article class="phase"><span class="week">核心个人版</span><h3>¥199～599</h3><ul><li>年度会员、Pro 功能、批量处理</li><li>标准教程与产品内引导</li><li>避免一对一手把手安装</li></ul></article>
+        <article class="phase"><span class="week">团队标准版</span><h3>¥999～2999+</h3><ul><li>多账号、共享资产、权限和报表</li><li>一次标准化上线培训</li><li>不承诺改造企业全部业务流程</li></ul></article>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-head">
+        <div><p class="kicker">90-Day Plan</p><h2>从“我能做什么”走到“用户愿意买什么”</h2></div>
+        <p class="section-note">前 90 天不追求同时运营两个成熟账号。主账号用于建立开发者信任，具体产品用置顶视频与独立落地页承接。</p>
+      </div>
+      <div class="roadmap">
+        <article class="phase"><span class="week">第 1～30 天</span><h3>需求验证期</h3><ul><li>选择一个人群和一个问题家族</li><li>发布 12～18 条痛点、替代方案和概念演示</li><li>评论区招募 20 名内测用户</li><li>不先做完整产品，不承诺陪跑人生</li></ul></article>
+        <article class="phase"><span class="week">第 31～60 天</span><h3>MVP 与第一笔收入</h3><ul><li>只实现一个能产生明显结果的核心动作</li><li>连续讲开发转折、用户反馈和失败原因</li><li>用免费额度换真实使用数据</li><li>尽早设置小额付费，不只收点赞</li></ul></article>
+        <article class="phase"><span class="week">第 61～90 天</span><h3>产品化放大</h3><ul><li>把高频人工回答写进产品引导</li><li>形成痛点、演示、案例、异议四类内容</li><li>产品页完成试用到支付闭环</li><li>只有出现第二个清晰人群时再考虑分号</li></ul></article>
+      </div>
+    </section>
+
+    <section id="risks">
+      <div class="section-head">
+        <div><p class="kicker">Red Flags</p><h2>最容易把账号做歪的六件事</h2></div>
+      </div>
+      <div class="warnings">
+        <article class="warning"><b>把“会开发”误当成用户价值</b><p>普通用户不关心技术栈，只关心今天能不能更快、更省、更稳地完成任务。</p></article>
+        <article class="warning"><b>随机展示十个互不相关的产品</b><p>会吸引同行围观，却无法积累同一批购买者。优先围绕一个问题家族连续做。</p></article>
+        <article class="warning"><b>没有产品先卖商业模式诊断</b><p>用户不知道你能交付什么，你也会被迫现场解决自己不擅长的问题。</p></article>
+        <article class="warning"><b>为了高客单直接承接企业全案</b><p>需求、部署、培训、售后都会吞噬时间。先把单点能力做成标准产品。</p></article>
+        <article class="warning"><b>只讲焦虑，不提供可验证的新认知</b><p>痛点能留住前三秒，但持续关注来自方法、案例和真实进展。</p></article>
+        <article class="warning"><b>只看爆款，不看爆款后的去向</b><p>十万播放如果没有让正确用户试用、咨询或购买，商业价值可能低于一千次精准观看。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>研究说明：账号数据与内容路径来自 2026 年 7 月 21～22 日的页面观察；平台数据会变化。未看到公开成交证据的业务均标注为“高概率”或“推断”。</div>
+      <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+    </div>
+  </footer>
+
+  <script>
+    const types = [
+      {id:'01',name:'AI 新闻与趋势解读',group:['media'],tag:'媒体型',desc:'追踪模型、融资、行业政策与热点事件，用信息速度和观点建立关注。',business:'品牌广告、内容赞助、付费社群、演讲与行业合作。',payer:'AI 工具公司、品牌市场部、希望获得行业判断的从业者。',follow:'更快知道发生了什么，以及这件事为什么重要。',buy:'商务私信、品牌合作、直播或私域订阅。',destination:'持续关注与扩大媒体影响力，再将注意力卖给品牌。',traffic:5,ceiling:4,delivery:2,fit:2,pro:'容易借热点获得曝光，内容供给充足。',con:'高度依赖更新速度，观点同质化，流量波动大。'},
+      {id:'02',name:'AI 工具测评与导航',group:['media','knowledge'],tag:'流量型',desc:'测评新工具、做榜单和使用教程，帮助用户降低筛选成本。',business:'工具广告、联盟分佣、导航站、付费工具包。',payer:'AI 工具厂商；另一端是希望提高效率的普通用户。',follow:'有人替自己试错，快速知道哪款工具值得用。',buy:'视频链接、评论关键词、主页导航站、优惠码。',destination:'跳转第三方工具或自己的工具集合页。',traffic:5,ceiling:3,delivery:2,fit:3,pro:'需求广、容易制造收藏和搜索流量。',con:'粉丝忠诚度较低，广告过多会迅速损伤信任。'},
+      {id:'03',name:'普通人 AI 教程 / 小白教育',group:['knowledge'],tag:'知识付费',desc:'把复杂工具讲简单，覆盖办公、写作、学习、创作和日常效率。',business:'课程、训练营、社群、资料包与品牌合作。',payer:'职场人、学生、创作者、非技术背景转型者。',follow:'能听懂、能照做、能马上看到一个小结果。',buy:'直播、评论关键词、私信或私域训练营。',destination:'系统课程、社群或资料产品。',traffic:5,ceiling:4,delivery:3,fit:3,pro:'人群大，选题多，容易建立陪伴型信任。',con:'竞争极强，内容容易过时，必须持续更新与答疑。'},
+      {id:'04',name:'AI 编程 / 技术工程',group:['knowledge','media'],tag:'专业型',desc:'讲模型调用、Agent、RAG、部署、工程实践和开发工具。',business:'技术课程、求职培训、开发者工具合作、咨询或招聘。',payer:'程序员、AI 工程师、技术团队和开发工具品牌。',follow:'获得可靠、深入、可复现的技术方案。',buy:'课程页、技术社群、企业培训或工具订阅。',destination:'技术信任、教育产品或开发者生态。',traffic:3,ceiling:4,delivery:3,fit:4,pro:'专业壁垒较高，受众信任强，与你能力匹配。',con:'受众相对窄，技术观众也更不愿为简单工具付费。'},
+      {id:'05',name:'Vibe Coding / 独立开发教学',group:['knowledge','product'],tag:'产品化教育',desc:'教用户用 AI 从想法做到上线、收款与发布，不只讲代码。',business:'课程、训练营、社群、产品顾问、开发工具合作。',payer:'想做网站、小程序或独立产品的开发者和非技术创作者。',follow:'想跨过“会生成代码但不会上线、不会卖”的断层。',buy:'私信、社群、课程、工作坊。',destination:'教育产品或产品化咨询，而非某一款固定软件。',traffic:4,ceiling:4,delivery:4,fit:4,pro:'需求新、话题性强，你有真实开发优势。',con:'如果自己没有成功产品案例，容易变成理论教学。'},
+      {id:'06',name:'自有 AI 产品 / Build in Public',group:['product'],tag:'产品型',desc:'围绕一个真实产品持续公开需求、开发、用户反馈和收入进展。',business:'自有 SaaS、插件、小程序、App 订阅或一次性购买。',payer:'被该产品解决具体问题的终端用户或小团队。',follow:'追更真实创业故事，并提前参与产品成长。',buy:'免费试用、产品官网、插件商店、小程序支付。',destination:'产品体验与自助付费。',traffic:4,ceiling:5,delivery:2,fit:5,pro:'内容和产品形成资产，收入可重复，最符合你的能力。',con:'必须有真实用户价值；随机做项目只能吸引同行围观。'},
+      {id:'07',name:'垂直行业 AI 应用',group:['product','b2b'],tag:'场景型',desc:'只解决摄影、电商、招聘、法律、教育、设计等一个行业的具体任务。',business:'垂直软件、行业模板、标准化服务、团队版订阅。',payer:'行业从业者、门店、工作室或中小企业。',follow:'内容直接命中工作场景，能看见使用前后差异。',buy:'案例视频进入试用页，必要时标准化演示成交。',destination:'垂直产品页、试用或团队版询价。',traffic:3,ceiling:5,delivery:3,fit:5,pro:'流量未必大但购买意图强，竞争比泛 AI 更可控。',con:'需要真正理解行业流程，市场规模受垂直范围限制。'},
+      {id:'08',name:'AI 求职 / 转行 / 项目表达',group:['knowledge','product'],tag:'结果型',desc:'围绕 AI 岗位、简历、面试、项目经验和职业转型提供结果。',business:'求职工具、课程、简历服务、模拟面试、人才撮合。',payer:'应届生、转行者、被裁员工和希望涨薪的技术人。',follow:'问题紧迫、结果明确，愿意保存和反复观看。',buy:'测评或免费资料进入求职产品、私域或服务。',destination:'工具试用、课程、咨询或招聘平台。',traffic:4,ceiling:4,delivery:4,fit:4,pro:'痛点强、付费动机直接，适合做标准化求职工具。',con:'一对一服务很重，必须避免承诺就业结果。'},
+      {id:'09',name:'AI 副业 / 赚钱案例聚合',group:['knowledge','media'],tag:'商业内容',desc:'拆解别人如何用 AI 接单、卖产品、做一人公司和获得收入。',business:'社群、训练营、项目库、会员、广告与陪跑。',payer:'想增加收入的职场人、创业者和自由职业者。',follow:'强结果、强好奇，满足“我能否复制”的期待。',buy:'评论关键词、直播、私域社群或训练营。',destination:'商业教育产品，而不是案例里的具体软件。',traffic:5,ceiling:4,delivery:4,fit:3,pro:'标题天然有吸引力，容易激发行动。',con:'最容易过度承诺和失信；没有亲自验证会沦为搬运。'},
+      {id:'10',name:'AIGC 视觉 / 视频 / 内容生产',group:['product','knowledge','media'],tag:'创作型',desc:'展示 AI 绘画、视频、数字人、漫剧、广告素材和自动化内容流程。',business:'软件、模板、提示词、课程、代制作与品牌项目。',payer:'内容创作者、电商商家、广告公司和企业市场部。',follow:'视觉效果强、前后对比直观，容易获得灵感。',buy:'素材包、工具试用、课程或项目询价。',destination:'产品页、模板商店或标准化创作服务。',traffic:5,ceiling:4,delivery:3,fit:3,pro:'展示性强，天然适合短视频传播。',con:'工具迭代快、模仿门槛低，代做服务容易价格战。'},
+      {id:'11',name:'企业 AI 落地 / 顾问',group:['b2b'],tag:'高客单',desc:'面向老板讲 ROI、流程诊断、知识库、Agent 与组织落地。',business:'企业咨询、培训、定制开发、长期顾问和项目实施。',payer:'老板、高管、数字化负责人和业务部门负责人。',follow:'避免项目踩坑，找到能量化的降本增效场景。',buy:'私信或线索表单进入会议、诊断、报价与合同。',destination:'销售线索，而不是公开页面即时成交。',traffic:3,ceiling:5,delivery:5,fit:1,pro:'客单价高，少量精准客户即可形成收入。',con:'竞争靠案例和销售，需求梳理、交付、售后都很重。'},
+      {id:'12',name:'商家 AI 增长 / 电商陪跑',group:['b2b','knowledge'],tag:'经营型',desc:'帮助商家做获客、客服、投放、内容矩阵和私域运营。',business:'陪跑、代运营、标准工具包、软件分销与培训。',payer:'电商卖家、门店老板、本地商家和运营团队。',follow:'期待更快获客、降低内容和客服成本。',buy:'案例内容进入私信、直播诊断或私域成交。',destination:'陪跑服务、工具包或商家软件。',traffic:4,ceiling:5,delivery:5,fit:2,pro:'老板愿为收入结果付费，预算通常高于个人用户。',con:'结果受行业和运营影响，极易变成重服务与效果责任。'},
+      {id:'13',name:'AI 个人 IP / 创业记录 / 访谈',group:['media'],tag:'IP 型',desc:'以个人经历、观点、黑客松、创业访谈和产品实验为内容主线。',business:'品牌合作、演讲、社群、招聘、投资或为多项业务导流。',payer:'品牌方、活动方、合作伙伴；粉丝未必直接付费。',follow:'喜欢这个人的经历、判断、表达与成长故事。',buy:'商务私信、活动、社群或被分流到其不同项目。',destination:'个人信任资产，而非单一产品。',traffic:4,ceiling:5,delivery:2,fit:5,pro:'允许话题更宽，能承载你真实经历和长期变化。',con:'变现慢，强依赖人格表达；粉丝不一定是产品用户。'},
+      {id:'14',name:'安装部署 / 本地 AI 服务',group:['product','b2b'],tag:'服务型',desc:'为不懂技术的个人或老板安装 Codex、模型、工作流和本地环境。',business:'安装费、部署包、维护费、硬件套餐或标准上门服务。',payer:'只在乎尽快用起来、没有技术人员的小老板和普通用户。',follow:'搜索明确问题，希望找到一个能立刻解决的人。',buy:'搜索视频、同城内容或口碑进入私信、下单与远程服务。',destination:'标准服务订单，后续升级为软件或维护订阅。',traffic:2,ceiling:3,delivery:4,fit:3,pro:'需求具体、成交快，技术差可以直接形成信息差。',con:'难规模化、售后琐碎、平台变化会迅速抹平安装门槛。'}
+    ];
+
+    const cases = [
+      {name:'北美怨夫 / Offer Max',platform:'douyin',groups:['own-product','recent'],url:'https://www.douyin.com/user/MS4wLjABAAAAwbYY7CwQK7CBWDZCesKxZ3wd_ViSgbFmQ-8DaK4IC6lSB_zWQLLUWxmSPzK2bSHJ',type:'自有产品',level:'confirmed',biz:'求职简历与职位匹配插件 Offer Max。',payer:'北美求职者、被裁技术人。',why:'真实开发日记、第一位付费用户、求职痛点。',route:'内容 → 免费试用 → 官网 / 插件商店付费。',dest:'产品体验与订阅。',learn:'最适合学习“产品如何进入故事”；单纯功能广告互动明显弱于用户故事。'},
+      {name:'AI 首席摸鱼官',platform:'douyin',groups:['recent'],url:'https://www.douyin.com/user/MS4wLjABAAAA6i-fu4cdiV7np8J7NhA92gvdTMYrMCiGFJp2RXFbsrv_DkCWC0zNOARJCaVPl39Z',type:'Vibe Coding 教育',level:'likely',biz:'高概率为课程、社群、咨询或工具合作；未看到明确自有软件闭环。',payer:'想上线、收款的独立开发者与非技术创作者。',why:'内容卡在 UI、上线、小程序和收款等具体节点。',route:'关注 → 私信 / 社群 / 后续教育产品。',dest:'建立产品化教学权威。',learn:'选题精准、近期起量；但没有自有产品结果时，容易变成“教别人成功”。'},
+      {name:'珍妮丁丁说AI',platform:'douyin',groups:[],url:'https://www.douyin.com/user/MS4wLjABAAAAOzTvIhQXaHWi6jT_P5rG5xEWpWPjufiKQHL4_uaFRZzOMFYOxxQPu3AtUmTd_P09',type:'普通人 AI 教育',level:'likely',biz:'高概率为课程、群、训练营与工具品牌合作。',payer:'普通职场人、创作者、AI 小白。',why:'热门工具更新快，小白能听懂并跟做。',route:'教程 → 进群 / 直播 / 私域课程。',dest:'系统学习产品，不是固定软件。',learn:'证明“话题宽但学习结果统一”可行；不证明随机软件都能卖。'},
+      {name:'镜澈AI落地',platform:'douyin',groups:['recent'],url:'https://www.douyin.com/user/MS4wLjABAAAADDST1cQ439ErrrdXvu5uopGh3SXpWwo4nzrArgI8wDsmqkMkCZkDcNn6IOCuqmDh',type:'企业服务 + AI 教育',level:'confirmed',biz:'企业项目公开三档报价；同时用 28 天 AI 计划获取学习用户。',payer:'老板 / 管理者，以及普通 AI 学习者两拨人。',why:'企业避坑、ROI；另一侧是系统学习路径。',route:'老板私信诊断与报价；学习者评论关键词进计划。',dest:'企业合同或学习产品。',learn:'同时做两种业务的直接样本，也暴露人群与交付模型割裂。'},
+      {name:'第四种黑猩猩',platform:'douyin',groups:[],url:'https://www.douyin.com/user/MS4wLjABAAAAZwr8jX4xwZqPkdc-cJ2MVWvwh3d_rHxluq1ArMrcsBjZ32WONVrcLkvpNN7-Od99',type:'成熟 AI 个人 IP',level:'likely',biz:'高概率为内容、社群、课程、企业服务和品牌合作组合。',payer:'AI 创业者、企业客户和工具品牌。',why:'长期实验、趋势判断、创业者视角。',route:'内容影响力 → 私域 / 商务 / 多项业务。',dest:'个人品牌资产。',learn:'成熟 IP 可以话题宽；新号直接复制宽度，很难让人迅速记住。'},
+      {name:'你好小Niii',platform:'douyin',groups:[],url:'https://www.douyin.com/user/MS4wLjABAAAAjaxSMEzF2OBFn1rIkVusnif5WDgrCFHp05jlntcOAk4CL3rpgaO2axCRYwWIzntW',type:'访谈 / 职场 / AI 媒体',level:'inferred',biz:'更像内容 IP、品牌合作、活动与访谈，而非固定软件销售。',payer:'品牌方、赞助方、活动合作方。',why:'职场故事、创业访谈与个人表达。',route:'关注个人 → 商务合作或活动。',dest:'媒体影响力。',learn:'能增长，但不等于“内容很杂也能卖自有产品”。'},
+      {name:'AI橙子同学',platform:'xiaohongshu',groups:[],url:'https://www.xiaohongshu.com/user/profile/56dd2db94775a72ff2ce7702',type:'普通人 AI / AIGC',level:'likely',biz:'高概率为 AI 教育、社群、品牌合作或工具分销。',payer:'普通职场人、创作者与 AI 新手。',why:'实用工具、教程和可见效果。',route:'内容 → 关注 / 私信 / 社群。',dest:'教育产品与品牌合作。',learn:'适合学习小白表达和结果展示，不宜假设粉丝会买任何软件。'},
+      {name:'Layerlight',platform:'xiaohongshu',groups:['own-product'],url:'https://www.xiaohongshu.com/user/profile/65338e5e000000002b0024bc',type:'垂直摄影产品',level:'confirmed',biz:'自有 HDR / 摄影处理工具。',payer:'摄影师、修图用户与视觉创作者。',why:'画面前后差异直观，产品直接解决场景问题。',route:'视觉演示 → 产品试用 / 购买。',dest:'自有软件。',learn:'小粉丝也能做高意图产品内容；结果画面比技术架构更重要。'},
+      {name:'守夜人',platform:'xiaohongshu',groups:[],url:'https://www.xiaohongshu.com/user/profile/62275105000000001000d07a',type:'独立开发 / 黑客松 IP',level:'inferred',biz:'个人品牌、创业项目、社区与潜在合作。',payer:'创业合作方、开发者社区、品牌或未来产品用户。',why:'清华背景、独立开发、黑客松获奖与创业经历。',route:'关注个人 → 项目 / 社群 / 合作。',dest:'长期个人品牌。',learn:'身份统一可以容纳多个话题，非常适合你学习人设结构。'},
+      {name:'AI布克',platform:'xiaohongshu',groups:['recent'],url:'https://www.xiaohongshu.com/user/profile/693979f2000000000300d617',type:'近期 AI 工具教程',level:'inferred',biz:'尚未看到成熟业务；可能发展课程、社区或产品合作。',payer:'AI 工具新手、职场人和开发者。',why:'提示词、Codex、WorkBuddy 等近期实用内容。',route:'先积累关注与搜索流量。',dest:'尚未形成明确成交终点。',learn:'近期账号可参考发布节奏；同时说明流量起来前就要想清承接。'},
+      {name:'Ai呦喂',platform:'xiaohongshu',groups:['recent'],url:'https://www.xiaohongshu.com/user/profile/69bd4fc30000000032034e57',type:'AI 赚钱案例聚合',level:'inferred',biz:'可能走案例库、社群或训练营，目前未确认。',payer:'想用 AI 副业或做独立产品的人。',why:'别人如何变现的强结果与好奇心。',route:'关注案例 → 后续社群 / 课程。',dest:'商业教育产品。',learn:'选题有吸引力，但只聚合别人案例很难形成能力信任。'},
+      {name:'没学会AI不改名',platform:'xiaohongshu',groups:['recent'],url:'https://www.xiaohongshu.com/user/profile/69f0745c0000000002000c01',type:'AI 求职 / Agent 项目',level:'likely',biz:'高概率为求职资料、项目课、面试或职业服务。',payer:'想进入 Agent / AI 岗位的求职者。',why:'岗位、项目和面试问题紧迫而具体。',route:'内容 → 私信 / 私域 → 资料或服务。',dest:'求职教育与咨询。',learn:'痛点强，但一对一服务很容易加重交付。'},
+      {name:'AI产品经理may',platform:'xiaohongshu',groups:['recent'],url:'https://www.xiaohongshu.com/user/profile/604ae19e000000000101dd2c',type:'AI 产品经理职业教育',level:'likely',biz:'高概率为职业课程、社群或求职咨询。',payer:'产品经理、转岗者与应届生。',why:'连续系列降低 AI 产品经理学习门槛。',route:'系列内容 → 私信 / 课程。',dest:'职业教育。',learn:'非常垂直但单篇互动不必然高，证明垂直本身不会自动带来流量。'},
+      {name:'企业AI转型落地研究所（顺洋）',platform:'xiaohongshu',groups:[],url:'https://www.xiaohongshu.com/user/profile/6342cd890000000018028cbe',type:'企业 AI 落地',level:'likely',biz:'企业咨询、项目撮合或落地服务。',payer:'老板、高管与数字化负责人。',why:'企业案例、转型判断与落地问题。',route:'私信 → 私域会议 → 项目合同。',dest:'B2B 销售线索。',learn:'客单高但交付与销售都重，不适合你当前作为主线。'},
+      {name:'AI永不眠',platform:'xiaohongshu',groups:[],url:'https://www.xiaohongshu.com/user/profile/63e9f4330000000027029771',type:'企业 Agent / 泛 AI 信息',level:'likely',biz:'高概率为定制开发、网站建设或企业项目。',payer:'有开发需求的创业者和企业。',why:'AI 信息、Agent 案例与建站能力。',route:'私信进入项目沟通。',dest:'定制服务。',learn:'历史内容宽、近期互动不稳定；“什么都能做”会降低清晰度。'},
+      {name:'阿鹏AI商家陪跑',platform:'xiaohongshu',groups:['recent'],url:'https://www.xiaohongshu.com/user/profile/69d4b39f000000003201dccb',type:'商家 AI 陪跑',level:'likely',biz:'商家 AI 陪跑、培训或运营服务。',payer:'商家老板与运营团队。',why:'AI 如何帮助获客、直播和经营。',route:'内容 → 私信 / 私域 → 陪跑。',dest:'商家服务。',learn:'旧直播运营内容与新 AI 定位存在迁移成本，改名不等于用户心智已改变。'}
+    ];
+
+    const typeGrid = document.getElementById('typeGrid');
+    const pct = n => `${n * 20}%`;
+    function renderTypes(filter='all', query='') {
+      const q = query.trim().toLowerCase();
+      typeGrid.innerHTML = types.map(t => {
+        const text = Object.values(t).flat().join(' ').toLowerCase();
+        const visible = (filter === 'all' || t.group.includes(filter)) && (!q || text.includes(q));
+        return `<article class="type-card${visible ? '' : ' hide'}">
+          <div class="type-top"><div><span class="type-id">TYPE ${t.id}</span><h3>${t.name}</h3></div><span class="tag">${t.tag}</span></div>
+          <p class="type-desc">${t.desc}</p>
+          <dl class="five"><div><dt>① 最终业务</dt><dd>${t.business}</dd></div><div><dt>② 谁会付钱</dt><dd>${t.payer}</dd></div><div><dt>③ 为何关注</dt><dd>${t.follow}</dd></div><div><dt>④ 如何购买</dt><dd>${t.buy}</dd></div><div><dt>⑤ 内容终点</dt><dd>${t.destination}</dd></div></dl>
+          <div class="score-wrap"><div class="score-row"><span>流量潜力</span><span class="bar"><i style="width:${pct(t.traffic)}"></i></span><b>${t.traffic}</b></div><div class="score-row"><span>收入上限</span><span class="bar"><i style="width:${pct(t.ceiling)}"></i></span><b>${t.ceiling}</b></div><div class="score-row delivery"><span>交付重量</span><span class="bar"><i style="width:${pct(t.delivery)}"></i></span><b>${t.delivery}</b></div><div class="score-row"><span>你的匹配</span><span class="bar"><i style="width:${pct(t.fit)}"></i></span><b>${t.fit}</b></div></div>
+          <div class="pros-cons"><div class="pc good"><b>优势</b>${t.pro}</div><div class="pc bad"><b>劣势</b>${t.con}</div></div>
+        </article>`;
+      }).join('');
+    }
+
+    let activeType = 'all';
+    document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); activeType = btn.dataset.filter;
+      renderTypes(activeType, document.getElementById('typeSearch').value);
+    }));
+    document.getElementById('typeSearch').addEventListener('input', e => renderTypes(activeType, e.target.value));
+
+    const levelMap = {confirmed:['confirmed','已确认'],likely:['likely','高概率'],inferred:['inferred','推断']};
+    const platformMap = {douyin:'抖音',xiaohongshu:'小红书'};
+    function renderCases(filter='all') {
+      const visible = c => filter === 'all' || c.platform === filter || c.groups.includes(filter);
+      document.getElementById('caseTable').innerHTML = cases.map(c => {
+        const [cls,label] = levelMap[c.level];
+        return `<tr style="display:${visible(c)?'table-row':'none'}"><td class="account"><a href="${c.url}" target="_blank" rel="noreferrer">${c.name}</a><br><span class="platform">${platformMap[c.platform]} · ${c.type}</span><br><span class="confidence"><i class="dot ${cls}"></i>${label}</span></td><td>${c.biz}</td><td>${c.payer}</td><td>${c.why}</td><td>${c.route}</td><td>${c.dest}</td><td>${c.learn}</td></tr>`;
+      }).join('');
+      document.getElementById('caseCards').innerHTML = cases.map(c => `<article class="case-mobile${visible(c)?'':' hide'}"><h3><a href="${c.url}" target="_blank" rel="noreferrer">${c.name} ↗</a></h3><span class="platform">${platformMap[c.platform]} · ${c.type}</span><p><b>业务：</b>${c.biz}</p><p><b>用户：</b>${c.payer}</p><p><b>关注：</b>${c.why}</p><p><b>路径：</b>${c.route}</p><p><b>判断：</b>${c.learn}</p></article>`).join('');
+    }
+    document.querySelectorAll('[data-case]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-case]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); renderCases(btn.dataset.case);
+    }));
+
+    renderTypes();
+    renderCases();
+  </script>
+</body>
+</html>
