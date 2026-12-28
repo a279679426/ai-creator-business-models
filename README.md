@@ -1,6 +1,8 @@
 # AI 博主商业模式图谱
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [打开交互图谱](https://a279679426.github.io/ai-creator-business-models.html#demo) · [图文教程](https://a279679426.github.io/guide-ai-creator-business-models.html)
+
+## 个人做 AI 博主，卖培训还是接企业服务？
 
 用 14 类商业模式、16 个账号案例和 5 个问题，拆解 AI 内容创作者卖什么、卖给谁，以及如何交付。
 

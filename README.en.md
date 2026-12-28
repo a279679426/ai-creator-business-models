@@ -1,6 +1,8 @@
 # AI Creator Business Models
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Explore the creator map](https://a279679426.github.io/en/ai-creator-business-models.html#demo) · [Read the guide](https://a279679426.github.io/en/guide-ai-creator-business-models.html)
+
+## How do AI creators compare paid courses with enterprise services?
 
 Explore 14 creator business models and 16 account studies. A five-question framework connects the audience, the offer and the work needed to deliver it.
 
